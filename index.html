@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traffic Light Simulation</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #222;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .traffic-light {
+      width: 100px;
+      height: 260px;
+      background: #333;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 0 20px #000;
+    }
+
+    .light {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #111;
+      opacity: 0.3;
+    }
+
+    .red.active { background: red; opacity: 1; }
+    .yellow.active { background: yellow; opacity: 1; }
+    .green.active { background: limegreen; opacity: 1; }
+
+    h2 {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="traffic-light">
+    <div id="red" class="light red"></div>
+    <div id="yellow" class="light yellow"></div>
+    <div id="green" class="light green"></div>
+  </div>
+
+  <h2 id="status">Waiting...</h2>
+
+  <script>
+    const red = document.getElementById("red");
+    const yellow = document.getElementById("yellow");
+    const green = document.getElementById("green");
+    const status = document.getElementById("status");
+
+    let current = 0; // 0 = red, 1 = green, 2 = yellow
+
+    function changeLight() {
+      red.classList.remove("active");
+      yellow.classList.remove("active");
+      green.classList.remove("active");
+
+      if (current === 0) {
+        red.classList.add("active");
+        status.innerText = "STOP 🚗";
+        current = 1;
+      } else if (current === 1) {
+        green.classList.add("active");
+        status.innerText = "GO ✅";
+        current = 2;
+      } else {
+        yellow.classList.add("active");
+        status.innerText = "WAIT ⚠️";
+        current = 0;
+      }
+    }
+
+    // Start changing every 3 seconds
+    changeLight();
+    setInterval(changeLight, 3000);
+  </script>
+</body>
+</html>
